@@ -1,0 +1,21 @@
+{% extends 'store/base.html' %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h2>Checkout</h2>
+<div class="checkout-layout">
+    <form method="post" class="checkout-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Place Order</button>
+    </form>
+    <div class="order-summary">
+        <h3>Order Summary</h3>
+        <ul>
+            {% for item in cart.items.all %}
+                <li>{{ item.product.name }} × {{ item.quantity }} — ₹{{ item.subtotal }}</li>
+            {% endfor %}
+        </ul>
+        <p><strong>Total: ₹{{ cart.total_price }}</strong></p>
+    </div>
+</div>
+{% endblock %}
